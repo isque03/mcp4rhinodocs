@@ -30,11 +30,11 @@
         ]
       },
       {
-        "group": "Grasshopper (alpha)",
+        "group": "Grasshopper",
         "icon": "diagram-project",
         "pages": [
           "grasshopper/overview",
-          "grasshopper/install-alpha",
+          "grasshopper/getting-started",
           "grasshopper/first-definition",
           "grasshopper/tools"
         ]

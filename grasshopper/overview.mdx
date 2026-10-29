@@ -1,17 +1,15 @@
 ---
-title: "Grasshopper (alpha)"
-description: "Create editable parametric definitions with an AI assistant using experimental Grasshopper 1 support in MCP4Rhino 0.6.0-alpha."
+title: "Grasshopper"
+description: "Create editable parametric definitions with an AI assistant using Grasshopper 1 support in MCP4Rhino."
 ---
 
 When a design changes, its related geometry should change with it. A facade's panel spacing might depend on its overall width; an array's positions might depend on a count and a distance. Grasshopper stores those relationships in an editable **definition**, a graph of components and wires.
 
 MCP4Rhino's Grasshopper tools let your assistant build and edit that graph, solve it, inspect results, and explicitly bake geometry into Rhino.
 
-<Warning>
-  **Grasshopper support is in alpha, starting with MCP4Rhino 0.6.0-alpha.** It targets **Grasshopper 1 in Rhino 8**, initially Rhino 8.35 on Windows and macOS. Build, unit, schema, and packaging checks passed for the release. Licensed native graph, solve, undo, bake, and file-round-trip validation is still pending. Use disposable documents and report failures.
-</Warning>
+Grasshopper support targets **Grasshopper 1 in Rhino 8** on Windows and macOS.
 
-## What the alpha includes
+## What you can do
 
 | Capability | What you can ask your assistant to do |
 | --- | --- |
@@ -23,7 +21,7 @@ MCP4Rhino's Grasshopper tools let your assistant build and edit that graph, solv
 | Save and bake | Save the reusable definition or bake selected current output ports as separate Rhino geometry snapshots. |
 | Agent guidance | Use `gh_help` or the portable parametric-design skill to learn design reasoning, data trees, workflows, and repair strategies. |
 
-These are the intended alpha behaviors; native testing is still needed. [Install the alpha](/grasshopper/install-alpha) to try them.
+[Get started with Grasshopper](/grasshopper/getting-started) to confirm the tools and run a first check.
 
 ## Parameters preserve design intent
 
@@ -52,7 +50,7 @@ A **component** performs an operation. Its input/output **ports** connect throug
 
 Grasshopper can pass individual items, lists, or **data trees**, which are ordered lists grouped under explicit paths. For example, keeping curves for two lofts in different branches keeps their profile families separate. Flattening those branches may combine unrelated curves into one loft input. The assistant should inspect the branches before changing their organization.
 
-The alpha reads paths, empty branches, and null items explicitly. It does not flatten outputs when returning them to the assistant. Read `gh_help` with topic `data-trees` for worked examples.
+The tools read paths, empty branches, and null items explicitly. They do not flatten outputs when returning them to the assistant. Read `gh_help` with topic `data-trees` for worked examples.
 
 ## Preview, saving, and baking are separate
 
@@ -64,7 +62,7 @@ This explicit snapshot workflow lets you compare variations without silently rep
 
 ## How an agent should work
 
-1. Confirm the installed alpha version, Rhino document, units, and Grasshopper availability.
+1. Confirm the installed version, Rhino document, units, and Grasshopper availability.
 2. Identify independent parameters, derived relationships, and measurable outputs.
 3. Discover actual supported components and describe their ports.
 4. Build a small graph in one patch, solve once, then inspect errors, trees, bounds, and dimensions.
@@ -76,17 +74,17 @@ Solves run in Rhino's process. Job polling keeps the tool request short, but an 
 
 ## Supported scope and limits
 
-The alpha supports a selected set of native parameters, sliders, arithmetic, Series/Range, list item/dispatch, domains, points/vectors, basic curves, Move/Rotate/Scale, extrusion, loft, and area/volume measurement. Discovery's `supported` flag is the authority for an installed type. See the [released component list](https://github.com/isque03/mcp4rhino/blob/v0.6.0-alpha/src/MCP4Rhino.Logic/Grasshopper/NativeComponents.json).
+Supported built-ins include a selected set of native parameters, sliders, arithmetic, Series/Range, list item/dispatch, domains, points/vectors, basic curves, Move/Rotate/Scale, extrusion, loft, and area/volume measurement. Discovery's `supported` flag is the authority for an installed type. See the [component list](https://github.com/isque03/mcp4rhino/blob/main/src/MCP4Rhino.Logic/Grasshopper/NativeComponents.json).
 
-Third-party plugins can appear in discovery, but their execution is not supported. Script authoring, clusters, timers, external-side-effect components, bulk parameter sweeps, optimization, automatic bake synchronization, Grasshopper 2, and cloud Compute execution are outside this alpha. Definitions containing unsupported objects cannot be edited or solved through these tools.
+Third-party plugins can appear in discovery. Authorize trusted plugins from **Tools → MCP4Rhino → Grasshopper plugins…** before they can run. Script authoring, clusters, timers, external-side-effect components, bulk parameter sweeps, optimization, automatic bake synchronization, Grasshopper 2, and cloud Compute execution are outside current support. Definitions containing unsupported objects cannot be edited or solved through these tools.
 
 You need usable Rhino licensing to exercise native plugins. Grasshopper 1 is bundled with Rhino 8; installing Grasshopper 2 is not a prerequisite. `gh_help` remains available without loading Grasshopper, and ordinary Rhino tools do not depend on the Grasshopper adapter loading.
 
 ## Start here
 
 <CardGroup cols={2}>
-  <Card title="Install and test the alpha" icon="flask" href="/grasshopper/install-alpha">
-    Opt in, verify the version, test, and roll back to stable.
+  <Card title="Get started with Grasshopper" icon="play" href="/grasshopper/getting-started">
+    Confirm the tools, run a first check, and build a study.
   </Card>
   <Card title="Build a parametric array" icon="shapes" href="/grasshopper/first-definition">
     Create an editable five-circle study and change its count.
