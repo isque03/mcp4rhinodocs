@@ -86,6 +86,17 @@
   "footer": {
     "socials": {
       "github": "https://github.com/isque03/mcp4rhino"
-    }
+    },
+    "links": [
+      {
+        "header": "Related",
+        "items": [
+          {
+            "label": "Plinth CAD",
+            "href": "https://www.plinthcad.com/"
+          }
+        ]
+      }
+    ]
   }
 }
